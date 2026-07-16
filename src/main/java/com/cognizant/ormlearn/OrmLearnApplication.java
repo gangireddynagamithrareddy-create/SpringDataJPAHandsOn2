@@ -1,26 +1,19 @@
 package com.cognizant.ormlearn;
 
-import java.util.List;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 
-import com.cognizant.ormlearn.model.Country;
+import com.cognizant.ormlearn.model.Department;
 import com.cognizant.ormlearn.model.Employee;
-import com.cognizant.ormlearn.service.CountryService;
+import com.cognizant.ormlearn.service.DepartmentService;
 import com.cognizant.ormlearn.service.EmployeeService;
 
 @SpringBootApplication
 public class OrmLearnApplication {
 
-    private static final Logger LOGGER =
-            LoggerFactory.getLogger(OrmLearnApplication.class);
-
-    private static CountryService countryService;
     private static EmployeeService employeeService;
+    private static DepartmentService departmentService;
 
     public static void main(String[] args) {
 
@@ -28,36 +21,26 @@ public class OrmLearnApplication {
                 SpringApplication.run(OrmLearnApplication.class, args);
 
         employeeService = context.getBean(EmployeeService.class);
+        departmentService = context.getBean(DepartmentService.class);
 
-        testGetEmployee();
+        testAddEmployee();
     }
 
-    private static void testGetEmployee() {
+    private static void testAddEmployee() {
 
         System.out.println("Start");
 
-        Employee employee = employeeService.get(1);
+        Department department = departmentService.get(1);
 
-        System.out.println(employee);
+        Employee employee = new Employee();
+        employee.setName("David");
+        employee.setSalary(60000);
+        employee.setPermanent(true);
+        employee.setDepartment(department);
 
-        System.out.println(employee.getDepartment());
+        employeeService.save(employee);
 
-        employee.getSkillList().forEach(System.out::println);
-
-        System.out.println("End");
-    }
-
-    // Keep this method for later if needed
-    private static void testSearchCountries() {
-
-        countryService = null;
-
-        System.out.println("Start");
-
-        if (countryService != null) {
-            List<Country> countries = countryService.searchCountries("Uni");
-            countries.forEach(System.out::println);
-        }
+        System.out.println("Employee Added Successfully");
 
         System.out.println("End");
     }
